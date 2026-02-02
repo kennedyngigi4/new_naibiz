@@ -4,6 +4,14 @@ import GoogleProvider from "next-auth/providers/google";
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
 
+    trustHost: true,
+
+    secret: process.env.AUTH_SECRET,
+
+    pages: {
+        signIn: "/auth/login",
+    },
+
     providers: [
 
         GoogleProvider({
@@ -27,7 +35,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                 });
                 const user = await res.json();
 
-                console.log(user);
+                
 
                 if(user.success){
                     return user;
@@ -101,10 +109,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         },
     },
 
-    secret: process.env.AUTH_SECRET,
     
-    pages: {
-        signIn: "/auth/login",
-    },
 
 })
