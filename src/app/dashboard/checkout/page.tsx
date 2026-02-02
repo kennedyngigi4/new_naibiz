@@ -56,7 +56,7 @@ const Checkout = () => {
         const resp = await APIServices.post("shop/place-order/", payload, session?.accessToken);
         if(resp.success){
             toast.success("Order placed.");
-            router.push("/orders");
+            router.push("/dashboard/my-orders");
             clearCart();
         } else {
             toast.success(resp.message);
