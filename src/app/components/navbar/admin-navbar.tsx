@@ -3,14 +3,17 @@ import React, { useState,useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation';
 
-import { BsGeoAlt, BsSpeedometer, BsPersonLinesFill, BsJournalCheck, BsUiRadiosGrid, BsBookmarkStar, BsChatDots, BsYelp, BsWallet, BsPatchPlus, BsGeoAltFill, BsBoxArrowRight } from "react-icons/bs";
+import { BsGeoAlt, BsSpeedometer, BsPersonLinesFill, BsJournalCheck, BsUiRadiosGrid, BsBookmarkStar, BsChatDots, BsYelp, BsWallet, BsPatchPlus, BsGeoAltFill, BsBoxArrowRight, BsCart2 } from "react-icons/bs";
 import { FiX } from 'react-icons/fi';
 import { FaXmark } from 'react-icons/fa6'
 import { useSession, signOut } from 'next-auth/react';
+import { useCartStore } from '../../../../store/cartStore';
 
 
 export default function AdminNavbar() {
     const {data:session} = useSession();
+    const totalCartItems = useCartStore((state) => state.getTotalItems());
+    
     const [scroll,setScroll] = useState(false);
     const [current , setCurrent] = useState('');
     const [windowWidth, setWindowWidth] = useState(0);
@@ -87,7 +90,21 @@ export default function AdminNavbar() {
                             
                             <li><Link className="mob-addlisting light" href="#"><BsGeoAltFill className="me-1"/>Add Listing</Link></li>
                         </ul>
+                        <ul className="nav-menu nav-menu-social align-to-right text-white">
 
+                            <li className="list-buttons">
+                                <Link href="/cart" className="ms-3 position-relative">
+                                    <BsCart2 className="fs-6 me-1" />
+                                    Cart
+
+                                    {totalCartItems > 0 && (
+                                        <span className="cart-badge">
+                                            {totalCartItems}
+                                        </span>
+                                    )}
+                                </Link>
+                            </li>
+                        </ul>
                         
                     </div>
                 </nav>

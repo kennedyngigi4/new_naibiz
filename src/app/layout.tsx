@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import 'bootstrap/dist/css/bootstrap.css'
 import './style/scss/style.scss'
+import './globals.css';
 import 'animate.css/animate.css'
 import { SessionProvider } from 'next-auth/react';
 import { Bounce, ToastContainer } from 'react-toastify';

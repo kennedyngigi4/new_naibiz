@@ -27,7 +27,8 @@
     "react-toastify": "^11.0.5",
     "sass": "^1.87.0",
     "swiper": "^11.2.6",
-    "yet-another-react-lightbox": "^3.23.0"
+    "yet-another-react-lightbox": "^3.23.0",
+    "zustand": "^5.0.11"
   },
   "devDependencies": {
     "@types/node": "^20",

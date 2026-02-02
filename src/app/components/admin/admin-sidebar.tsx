@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 
-import { BsBookmarkStar, BsBoxArrowDownRight, BsBoxArrowRight, BsChatDots, BsJournalCheck, BsPatchPlus, BsPersonLinesFill, BsSpeedometer, BsUiRadiosGrid, BsWallet, BsYelp } from 'react-icons/bs'
+import { BsBookmarkStar, BsBoxArrowDownRight, BsBoxArrowRight, BsChatDots, BsJournalCheck, BsListCheck, BsPatchPlus, BsPersonLinesFill, BsSpeedometer, BsUiRadiosGrid, BsWallet, BsYelp } from 'react-icons/bs'
 import { useSession, signOut } from 'next-auth/react';
 
 export default function AdminSidebar() {
@@ -34,7 +34,7 @@ export default function AdminSidebar() {
             <div className="dashboard_Menu">
                 <ul>
                     <li><Link href="/dashboard/" className={`${current === '/dashboard-user' ? 'active' : ''}`}><BsSpeedometer className="me-2"/>Dashboard Area</Link></li>
-                    <li><Link href="/dashboard/my-profile" className={`${current === '/dashboard-my-profile' ? 'active' : ''}`}><BsPersonLinesFill className="me-2"/>My Profile</Link></li>
+                    <li><Link href="/dashboard/my-orders" className={`${current === '/dashboard-my-orders' ? 'active' : ''}`}><BsListCheck className="me-2" />Orders</Link></li>
                     <li><Link href="/dashboard/my-bookings" className={`${current === '/dashboard-my-bookings' ? 'active' : ''}`}><BsJournalCheck className="me-2"/>My Bookings</Link></li>
                     <li><Link href="/dashboard/my-listings" className={`${current === '/dashboard-my-listings' ? 'active' : ''}`}><BsUiRadiosGrid className="me-2"/>My Listings</Link></li>
                     <li><Link href="/dashboard/bookmarks" className={`${current === '/dashboard-bookmarks' ? 'active' : ''}`}><BsBookmarkStar className="me-2"/>Bookmarkes</Link></li>
@@ -42,6 +42,7 @@ export default function AdminSidebar() {
                     <li><Link href="/dashboard/reviews" className={`${current === '/dashboard-reviews' ? 'active' : ''}`}><BsYelp className="me-2"/>Reviews</Link></li>
                     <li><Link href="/dashboard/affiliate" className={`${current === '/dashboard-affiliate' ? 'active' : ''}`}><BsWallet className="me-2"/>Affiliates</Link></li>
                     <li><Link href="/dashboard/add-listing" className={`${current === '/dashboard-add-listing' ? 'active' : ''}`}><BsPatchPlus className="me-2"/>Add Listing</Link></li>
+                    <li><Link href="/dashboard/my-profile" className={`${current === '/dashboard-my-profile' ? 'active' : ''}`}><BsPersonLinesFill className="me-2" />My Profile</Link></li>
                     <li onClick={logUserOut}><Link href="" className={`${current === '/dashboard-add-listing' ? 'active' : ''}`}><BsBoxArrowRight className="me-2"  /> Sign Out</Link></li>
                 </ul>
             </div>
